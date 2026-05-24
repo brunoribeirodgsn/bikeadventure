@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html  class="no-js" lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="author" content="Bruno Carvalho">
+	<meta name="author" content="Sérgio Bhorer">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Painel Administrador | Clube Adventure Bike & Trekking - Volta Redonda/RJ</title>
+	<link rel="stylesheet" href="../css/foundation.css" />
+	<link rel="shortcut icon" href="../img/favicon.jpg" />
+    <script src="../js/vendor/modernizr.js"></script>
+    <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'>
+</head>
+<body>
+	<div class="row">
+		<div class="login">
+			<a href="../index.html"><button type="" class="button tiny adm"><img src="../img/login.png" alt="" width="12" height="12" style="margin-top:-2px;">  Sair</button></a>
+			<a href=""><button type="" class="button tiny adm"><img src="../img/home.png" alt="" width="12" height="12" style="margin-top:-4px;">  Voltar ao Site</button></a>
+		</div><!-- login -->
+		<div class="logo"><a href="#"><img src="../img/logo.png" alt=""></a></div><!-- logo -->
+	</div>
+
+	<div class="bv">Olá NOME, Seja Bem vindo ao painel Administrativo</div>
+	<div class="header"><img src="../img/header.jpg" alt=""></div><!-- header -->
+
+	<div class="row menu-adm" style="text-align:center;">
+		<nav class="breadcrumbs" role="menubar" aria-label="breadcrumbs">
+		    <li role="menuitem"><a href="index.html">Início</a></li>
+		    <li role="menuitem"><a href="fotos.html">Fotos em Links</a></li>
+		    <li role="menuitem"><a href="pedal.html">Pedal Legal</a></li>
+		    <li role="menuitem"><a href="msg.html">Mensagens</a></li>
+		    <li role="menuitem"><a href="email.html">Email Marketing</a></li>
+		    <li role="menuitem"><a href="eventos.html">Eventos</a></li>
+		    <li role="menuitem"><a href="informativo.html">Informativos</a></li>
+		    <li role="menuitem"><a href="video.html">Vídeos</a></li>
+		</nav>
+
+		<div class="fotos-links">
+			<div class="large-12 columns">
+			<fieldset>
+    			<legend class="fl">Cadastrar Eventos</legend>
+				<form id="events-form" enctype="multipart/form-data">
+	      			<label class="f-input">Título
+	      				<input type="text" name="titulo" placeholder="Passeio pela cidade" required />
+	      			</label>
+	      			<label class="f-input">Resumo
+	      				<textarea name="resumo" placeholder="Faça um breve resumo aqui..." required></textarea>
+	      			</label>
+	      			<label class="small-4 columns f-input-data">Data
+	      				<input type="date" name="data" required />
+	      			</label>
+	      			<label class="small-4 columns f-input-hora">Hora
+	      				<input type="text" name="hora" placeholder="Ex.: 21:30" required />
+	      			</label>
+	      			<label class="small-3 columns f-input-vagas">Vagas
+	      				<input type="text" name="vagas" placeholder="Opcional" />
+	      			</label>
+	      			<label class="f-input-upload">Imagem
+			    		<input type="file" name="imagem" />
+			    	</label>
+	      			<button type="submit" class="button tiny fl">Cadastrar</button>
+				</form>
+	      	</fieldset>
+    		</div>
+		</div><!-- fotos em links -->
+
+		<table class="list-fotos">
+		  <thead>
+		    <tr>
+			    <th width="20"></th>
+			    <th width="700">Evento</th>
+			    <th width="200">Cadastrado Por</th>
+			    <th width="100">Data</th>
+		    </tr>
+		  </thead>
+		  <tbody id="events-table-body">
+		    <!-- Dinamicamente preenchido -->
+		  </tbody>
+		</table>
+		<button type="button" id="btn-delete-selected" class="button tiny fl" style="background-color: #f04124;">excluir</button>
+	</div>
+
+	<script src="../js/vendor/jquery.js"></script>
+    <script src="../js/foundation.min.js"></script>
+    <script src="../js/foundation/foundation.orbit.js"></script>
+	<script src="../js/topButtom.js"></script>
+	<script>
+		$(document).ready(function() {
+			// Auth check
+			$.get('../api/auth/status', function(status) {
+				if (!status.loggedIn || status.user.is_admin !== 1) {
+					alert('Acesso restrito para administradores.');
+					window.location.href = 'login.html';
+					return;
+				}
+				
+				$('.bv').text(`Olá ${status.user.apelido || status.user.nome}, Seja Bem vindo ao painel Administrativo`);
+				loadEvents();
+			});
+
+			function loadEvents() {
+				$.get('/api/events', function(data) {
+					let html = '';
+					data.forEach(function(evt) {
+						html += `
+							<tr>
+								<td><input type="checkbox" class="select-event" value="${evt.id}" style="margin-bottom:0;"></td>
+								<td><a href="${evt.imagem}" target="_blank">${evt.titulo}</a></td>
+								<td>${evt.cadastrado_por}</td>
+								<td>${evt.data.split('-').reverse().join('/')}</td>
+							</tr>
+						`;
+					});
+					if (data.length === 0) {
+						html = '<tr><td colspan="4" class="text-center">Nenhum evento cadastrado.</td></tr>';
+					}
+					$('#events-table-body').html(html);
+				});
+			}
+
+			// Handle submit
+			$('#events-form').on('submit', function(e) {
+				e.preventDefault();
+				const formData = new FormData(this);
+
+				$.ajax({
+					url: '/api/events',
+					type: 'POST',
+					data: formData,
+					contentType: false,
+					processData: false,
+					success: function(response) {
+						alert(response.message);
+						$('#events-form')[0].reset();
+						loadEvents();
+					},
+					error: function(xhr) {
+						const err = xhr.responseJSON ? xhr.responseJSON.error : 'Erro ao cadastrar.';
+						alert(err);
+					}
+				});
+			});
+
+			// Handle delete
+			$('#btn-delete-selected').on('click', function() {
+				const checked = $('.select-event:checked');
+				if (checked.length === 0) {
+					alert('Selecione ao menos um evento para excluir.');
+					return;
+				}
+
+				if (!confirm('Deseja realmente excluir o(s) evento(s) selecionado(s)?')) {
+					return;
+				}
+
+				let promises = [];
+				checked.each(function() {
+					const id = $(this).val();
+					promises.push(
+						$.ajax({
+							url: '/api/events/' + id,
+							type: 'DELETE'
+						})
+					);
+				});
+
+				Promise.all(promises)
+					.then(function() {
+						alert('Evento(s) excluído(s) com sucesso!');
+						loadEvents();
+					})
+					.catch(function() {
+						alert('Erro ao excluir alguns eventos.');
+						loadEvents();
+					});
+			});
+		});
+	</script>
+</body>
+</html>

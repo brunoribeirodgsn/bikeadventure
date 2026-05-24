@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html  class="no-js" lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="author" content="Bruno Carvalho">
+	<meta name="author" content="Sérgio Bhorer">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Painel Usuário | Clube Adventure Bike & Trekking - Volta Redonda/RJ</title>
+	<link rel="stylesheet" href="../css/foundation.css" />
+	<link rel="shortcut icon" href="../img/favicon.jpg" />
+    <script src="../js/vendor/modernizr.js"></script>
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+</head>
+<body>
+	<div class="row">
+		<div class="login">
+			<a href="../index.html"><button type="" class="button tiny adm"><img src="../img/login.png" alt="" width="12" height="12" style="margin-top:-2px;">  Sair</button></a>
+			<a href=""><button type="" class="button tiny adm"><img src="../img/home.png" alt="" width="12" height="12" style="margin-top:-4px;">  Voltar ao Site</button></a>
+		</div><!-- login -->
+		<div class="logo"><a href="#"><img src="../img/logo.png" alt=""></a></div><!-- logo -->
+	</div>
+
+	<div class="header"><img src="../img/header.jpg" alt=""></div><!-- header -->
+
+	<div class="row">
+		<div class="ft-perfil"><img src="img/avatar.png" alt=""></div>
+		<div class="perfil-usu">&nbsp;&nbsp;&nbsp;&nbsp;Painel do Usuário</div>
+	</div>
+
+	<div class="row menu-adm" style="text-align:center;">
+		<nav class="breadcrumbs" role="menubar" aria-label="breadcrumbs">
+		    <li role="menuitem"><a href="index.html">Início</a></li>
+		    <li role="menuitem"><a href="senha.html">Mudar Senha</a></li>
+		    <li role="menuitem"><a href="foto-perfil.html">Mudar Foto do Perfil</a></li>
+		</nav>
+
+		<div class="fotos-links">
+			<div class="large-12 columns">
+			<fieldset>
+    			<legend class="fl">Mudar foto do perfil</legend>
+				<form id="avatar-form" enctype="multipart/form-data">
+    				<label class="f-input-upload">Foto 
+			    		<input type="file" id="avatar-input" name="foto" required />
+			    		<small>No máximo 150 x 150 (Formatos: JPG, PNG, GIF)</small>
+			    	</label>
+					<button type="submit" class="button tiny fl">Enviar</button>
+				</form>
+	      	</fieldset>
+    		</div>
+		</div><!-- fotos em links -->
+	</div>
+
+	<script src="../js/vendor/jquery.js"></script>
+    <script src="../js/foundation.min.js"></script>
+    <script src="../js/foundation/foundation.orbit.js"></script>
+	<script src="../js/topButtom.js"></script>
+	<script src="../js/app-dynamic.js"></script>
+	<script>
+		$(document).ready(function() {
+			// Check authentication status and update header photo
+			$.get('../api/auth/status', function(status) {
+				if (!status.loggedIn) {
+					alert('Você precisa fazer login para acessar o painel do usuário.');
+					window.location.href = '../index.html';
+					return;
+				}
+				
+				if (status.user.foto) {
+					$('.ft-perfil img').attr('src', '..' + status.user.foto);
+				}
+			});
+
+			$('#avatar-form').on('submit', function(e) {
+				e.preventDefault();
+				
+				const fileInput = $('#avatar-input')[0];
+				if (fileInput.files.length === 0) {
+					alert('Por favor, selecione um arquivo.');
+					return;
+				}
+
+				const formData = new FormData(this);
+
+				$.ajax({
+					url: '../api/users/avatar',
+					type: 'POST',
+					data: formData,
+					contentType: false,
+					processData: false,
+					success: function(res) {
+						alert(res.message || 'Foto atualizada com sucesso!');
+						window.location.reload();
+					},
+					error: function(xhr) {
+						const err = xhr.responseJSON ? xhr.responseJSON.error : 'Erro ao enviar foto.';
+						alert(err);
+					}
+				});
+			});
+		});
+	</script>
+</body>
+</html>

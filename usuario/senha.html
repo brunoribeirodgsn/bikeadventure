@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html  class="no-js" lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="author" content="Bruno Carvalho">
+	<meta name="author" content="Sérgio Bhorer">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Painel Usuário | Clube Adventure Bike & Trekking - Volta Redonda/RJ</title>
+	<link rel="stylesheet" href="../css/foundation.css" />
+	<link rel="shortcut icon" href="../img/favicon.jpg" />
+    <script src="../js/vendor/modernizr.js"></script>
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+</head>
+<body>
+	<div class="row">
+		<div class="login">
+			<a href="../index.html"><button type="" class="button tiny adm"><img src="../img/login.png" alt="" width="12" height="12" style="margin-top:-2px;">  Sair</button></a>
+			<a href=""><button type="" class="button tiny adm"><img src="../img/home.png" alt="" width="12" height="12" style="margin-top:-4px;">  Voltar ao Site</button></a>
+		</div><!-- login -->
+		<div class="logo"><a href="#"><img src="../img/logo.png" alt=""></a></div><!-- logo -->
+	</div>
+
+	<div class="header"><img src="../img/header.jpg" alt=""></div><!-- header -->
+
+	<div class="row">
+		<div class="ft-perfil"><img src="img/avatar.png" alt=""></div>
+		<div class="perfil-usu">&nbsp;&nbsp;&nbsp;&nbsp;Painel do Usuário</div>
+	</div>
+
+	<div class="row menu-adm" style="text-align:center;">
+		<nav class="breadcrumbs" role="menubar" aria-label="breadcrumbs">
+		    <li role="menuitem"><a href="index.html">Início</a></li>
+		    <li role="menuitem"><a href="senha.html">Mudar Senha</a></li>
+		    <li role="menuitem"><a href="foto-perfil.html">Mudar Foto do Perfil</a></li>
+		</nav>
+
+		<div class="fotos-links">
+			<div class="large-12 columns">
+			<fieldset>
+    			<legend class="fl">Mudar Senha</legend>
+				<form id="password-form">
+    				<label class="f-input">Senha Atual
+	      				<input type="password" id="cur-password" placeholder="Senha Atual" required />
+	      			</label>
+	      			<label class="f-input">Nova Senha
+	      				<input type="password" id="new-password" placeholder="Nova Senha" required />
+	      			</label>
+	      			<label class="f-input">Repetir Senha
+	      				<input type="password" id="confirm-password" placeholder="Repetir Senha" required />
+	      			</label>
+					<button type="submit" class="button tiny fl">Atualizar</button>
+				</form>
+	      	</fieldset>
+    		</div>
+		</div><!-- fotos em links -->
+	</div>
+
+	<script src="../js/vendor/jquery.js"></script>
+    <script src="../js/foundation.min.js"></script>
+    <script src="../js/foundation/foundation.orbit.js"></script>
+	<script src="../js/topButtom.js"></script>
+	<script src="../js/app-dynamic.js"></script>
+	<script>
+		$(document).ready(function() {
+			// Check authentication status and update header photo
+			$.get('../api/auth/status', function(status) {
+				if (!status.loggedIn) {
+					alert('Você precisa fazer login para acessar o painel do usuário.');
+					window.location.href = '../index.html';
+					return;
+				}
+				
+				if (status.user.foto) {
+					$('.ft-perfil img').attr('src', '..' + status.user.foto);
+				}
+			});
+
+			$('#password-form').on('submit', function(e) {
+				e.preventDefault();
+				const currentPassword = $('#cur-password').val();
+				const newPassword = $('#new-password').val();
+				const confirmPassword = $('#confirm-password').val();
+
+				if (newPassword !== confirmPassword) {
+					alert('A nova senha e a confirmação não coincidem.');
+					return;
+				}
+
+				$.ajax({
+					url: '../api/users/password',
+					type: 'PUT',
+					contentType: 'application/json',
+					data: JSON.stringify({
+						senha_atual: currentPassword,
+						nova_senha: newPassword
+					}),
+					success: function(res) {
+						alert(res.message || 'Senha atualizada com sucesso!');
+						$('#cur-password').val('');
+						$('#new-password').val('');
+						$('#confirm-password').val('');
+					},
+					error: function(xhr) {
+						const err = xhr.responseJSON ? xhr.responseJSON.error : 'Erro ao atualizar senha.';
+						alert(err);
+					}
+				});
+			});
+		});
+	</script>
+</body>
+</html>

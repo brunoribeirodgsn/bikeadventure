@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html  class="no-js" lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="author" content="Bruno Carvalho">
+	<meta name="author" content="Sérgio Bhorer">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Cadastro | Clube Adventure Bike & Trekking - Volta Redonda/RJ</title>
+	<link rel="stylesheet" href="css/foundation.css" />
+	<link rel="shortcut icon" href="img/favicon.jpg" />
+    <script src="js/vendor/modernizr.js"></script>
+</head>
+<body>
+	<div class="row">
+		<div class="login">
+			<a href="#" data-reveal-id="myModal"><button class="button tiny"><img src="img/login.png" alt="" style="margin-top:-3px;"> Login</button></a>
+			<div id="myModal" class="reveal-modal" data-reveal aria-labelledby="modalTitle" aria-hidden="true" role="dialog">
+				<h5 id="modalTitle">Faça Login</h5>
+				<div class="large-6 columns cadastro" style="border-right:1px solid #ccc">
+					<label>Nome ou Apelido <small>requerido</small>
+			    		<input type="text" placeholder="Nome ou Apelido" />
+			    	</label>
+			    	<label>Senha <small>requerido</small>
+			    		<input type="password" placeholder="Senha" />
+			    	</label>
+			    	<button type="submit">Logar</button>
+			    	<a href="perdeu-senha.html">Esqueceu a Senha?</a>
+				</div>
+				<div class="large-6 columns cadastro" align="center">
+				<img src="img/login-facebook.png" alt="">
+				<img src="img/login-g+.png" alt=""><br><br>
+				<p>ou</p>
+				</div>
+				<div class="cadastre"><a href="cadastro.html">Cadastre-se</a></div>
+			  	<a class="close-reveal-modal" aria-label="Close">&#215;</a>
+			</div>
+			<a href="adm/login.html"><button type="" class="button tiny adm"><img src="img/lock.png" alt="" width="12" height="12" style="margin-top:-4px;">  Área Restrita</button></a>
+		</div><!-- login -->
+
+		<div class="logo"><a href="#"><img src="img/logo.png" alt=""></a></div><!-- logo -->
+
+		<dl class="sub-nav menu">
+		  <dd class="active"><a href="index.html">Home</a></dd>
+		  <dd><a href="quem.html">Quem Somos</a></dd>
+		  <dd><a href="integrantes.html">Integrantes</a></dd>
+		  <dd><a href="fotos.html">Fotos</a></dd>
+		  <dd><a href="videos.html">Vídeos</a></dd>
+		  <dd><a href="eventos.html">Eventos</a></dd>
+		  <dd><a href="artigos.html">Artigos</a></dd>
+		  <dd class="hide-for-small-only"><a href="contato.html">Contato</a></dd>
+		</dl><!-- menu -->
+	</div>
+
+	<div class="header"><img src="img/header.jpg" alt=""></div><!-- header -->
+
+	<form id="cadastro-form" enctype="multipart/form-data">
+		<div class="row" id="quem-somos">
+			<img src="img/titulo4.png" alt="">
+			<div class="titulo-quem">cadastro</div>
+				<div class="large-6 columns cadastro">
+					<label>Nome <small>requerido</small>
+						<input type="text" id="cad-nome" name="nome" placeholder="Nome completo" required />
+					</label>
+					<label>Email <small>requerido</small>
+						<input type="email" id="cad-email" name="email" placeholder="contato@contato.com.br" required />
+					</label>
+					<label>Senha <small>requerido</small>
+						<input type="password" id="cad-senha" name="senha" placeholder="Senha" required />
+					</label>
+					<label>Confirmar Senha <small>requerido</small>
+						<input type="password" id="cad-senha-conf" name="senha_conf" placeholder="Confirmar Senha" required />
+					</label>
+
+					<input id="checkbox-email" name="permitir_ver_email" type="checkbox"><label for="checkbox-email">Permitir que os integrantes do Clube Adventure vejam meu email</label><br>
+					<input id="checkbox-info" name="receber_informacoes" type="checkbox" checked><label for="checkbox-info">Desejo receber informações do Clube Adventure</label><br>
+				</div>
+				<div class="large-6 columns cadastro">
+					<label>Apelido
+						<input type="text" id="cad-apelido" name="apelido" placeholder="Apelido" />
+					</label>
+					<label class="input-data-cadas">Data de nascimento
+						<input type="date" id="cad-nasc" name="data_nascimento" />
+					</label>
+					<label>Foto
+						<input type="file" id="cad-foto" name="foto" />
+					</label>
+					<p>Para ficar sem foto, deixe o campo em branco. Você pode cadastrar futuramente uma foto no menu <i>"Alterar cadastro"</i></p>
+				</div>
+		</div>
+		<div class="row">
+			<button type="submit">Cadastrar</button>
+			<button type="reset">Limpar</button>
+		</div>
+	</form>
+
+    <div id="footer">
+    	<div class="row">
+    		<div class="small-2 large-4 columns tempo" style="border-right:1px solid #DD640B;"><img src="img/border.png" alt="" style="margin-top:-3px;">&nbsp;&nbsp;clima tempo<br>
+    		<!-- Widget Previs&atilde;o de Tempo CPTEC/INPE --><iframe allowtransparency="true" marginwidth="0" marginheight="0" hspace="0" vspace="0" frameborder="0" scrolling="no" src="http://www.cptec.inpe.br/widget/widget.php?p=5703&w=h&c=748ccc&f=ffffff" height="200px" width="215px" style="margin-top:20px;"></iframe><noscript>Previs&atilde;o de <a href="http://www.cptec.inpe.br/cidades/tempo/5703">Volta Redonda/RJ</a> oferecido por <a href="http://www.cptec.inpe.br">CPTEC/INPE</a></noscript><!-- Widget Previs&atilde;o de Tempo CPTEC/INPE -->
+			</div>
+    		<div class=" small-2 large-4 columns conheca" style="border-right:1px solid #DD640B;"><img src="img/border.png" alt="" style="margin-top:-3px;">&nbsp;&nbsp;conheça também
+	    		<p>
+	            	<a href="http://www.clubedecicloturismo.com.br/" target="_blank"><div  style="font-size:10px; margin-top:-8px;">Clube de Cicloturismo do Brasil</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://www.brasileiraodetrekking.com.br/2015/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Brasileirão Trekking</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://www.revistabicicleta.com.br/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Revista da Bicicleta</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://www.nee.ueg.br/seer/index.php/movimenta/article/viewFile/218/204" target="_blank"><div style="font-size:10px; margin-top:-18px;">[Estudo] Bike Fit : Encontrando a postura correta</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://www.trilhacarioca.com.br/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Trilha Carioca</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://www.trekkeirosonline.com/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Trekkeiros On Line RJ</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://ondepedalar.com/pt/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Onde Pedalar</div></a>
+	            </p>
+	            <p>
+	            	<a href="https://pedalante.wordpress.com/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Blog sobre ciclismo.</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://s77.photobucket.com/albums/j75/nandocyclist/Bikes%20Estranhas/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Bikes estranhas</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://bikesulflu.blogspot.com.br/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Bike e Aventura</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://amigosdabikevr.blogspot.com.br/" target="_blank"><div style="font-size:10px; margin-top:-18px;margin-bottom:33px;">Blog dos Amigos da Bike de Volta redonda</div></a>
+	            </p>
+	        </div>
+    		<div class=" small-2 large-4 columns tempo"><img src="img/border.png" alt="" style="margin-top:-3px;">&nbsp;&nbsp;siga-nos
+	    		<p class="face">
+	    			<a href="https://www.facebook.com/ClubeBikeAdventure?fref=ts" target="_blank"><img src="img/social/face.png" alt=""> facebook</a>
+	    		</p>
+	    		<p class="yt" style="margin-top:-15px;">
+	    			<a href="" target="_blank"><img src="img/social/yt.png" alt=""> youtube</a>
+	    		</p>
+				<div class="newslestter"><img src="img/border.png" alt="" style="margin-top:-3px;">&nbsp;&nbsp;NEWSLESTTER
+					<form>
+					<label class="news" >
+					    <input type="text" placeholder="Nome ou Apelido" />
+					    <input type="email" placeholder="E-mail" />
+					</label>
+					</form>
+					<button type="submit" class="btn-news">Ok</button>
+				</div>
+			</div>       
+    	</div>
+    	<p class="copy">© Copyright Clube Bike Adventure 2003-2015 - Todos direitos reservados.</p>
+    	<p class="produzido">Produzido por: <a href="mailto:bruno.oc@live.com">Bruno Carvalho</a> e <a href="">Sérgio Bohrer</a></p>
+    </div>
+
+	<a class="bttop" id="bttop" href="javascript:void(0)" title="Top"><img src="img/topo.png" alt="Top"/></a>
+
+	<script src="js/vendor/jquery.js"></script>
+    <script src="js/foundation.min.js"></script>
+    <script src="js/foundation/foundation.orbit.js"></script>
+	<script src="js/topButtom.js"></script>
+	<script src="js/app-dynamic.js"></script>
+	<script>
+		$(document).ready(function() {
+			$('#cadastro-form').on('submit', function(e) {
+				e.preventDefault();
+				
+				const senha = $('#cad-senha').val();
+				const senhaConf = $('#cad-senha-conf').val();
+				
+				if (senha !== senhaConf) {
+					alert('As senhas digitadas não coincidem.');
+					return;
+				}
+				
+				const formData = new FormData(this);
+				
+				$.ajax({
+					url: '/api/auth/register',
+					type: 'POST',
+					data: formData,
+					contentType: false,
+					processData: false,
+					success: function(response) {
+						alert(response.message || 'Cadastro realizado com sucesso!');
+						window.location.href = 'index.html';
+					},
+					error: function(xhr) {
+						const err = xhr.responseJSON ? xhr.responseJSON.error : 'Erro ao cadastrar.';
+						alert(err);
+					}
+				});
+			});
+		});
+	</script>
+</body>
+</html>

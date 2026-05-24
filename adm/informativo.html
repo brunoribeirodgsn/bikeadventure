@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html  class="no-js" lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="author" content="Bruno Carvalho">
+	<meta name="author" content="Sérgio Bhorer">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Painel Administrador | Clube Adventure Bike & Trekking - Volta Redonda/RJ</title>
+	<link rel="stylesheet" href="../css/foundation.css" />
+	<link rel="shortcut icon" href="../img/favicon.jpg" />
+    <script src="../js/vendor/modernizr.js"></script>
+    <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'>
+</head>
+<body>
+	<div class="row">
+		<div class="login">
+			<a href="../index.html"><button type="" class="button tiny adm"><img src="../img/login.png" alt="" width="12" height="12" style="margin-top:-2px;">  Sair</button></a>
+			<a href=""><button type="" class="button tiny adm"><img src="../img/home.png" alt="" width="12" height="12" style="margin-top:-4px;">  Voltar ao Site</button></a>
+		</div><!-- login -->
+		<div class="logo"><a href="#"><img src="../img/logo.png" alt=""></a></div><!-- logo -->
+	</div>
+
+	<div class="bv">Olá NOME, Seja Bem vindo ao painel Administrativo</div>
+	<div class="header"><img src="../img/header.jpg" alt=""></div><!-- header -->
+
+	<div class="row menu-adm" style="text-align:center;">
+		<nav class="breadcrumbs" role="menubar" aria-label="breadcrumbs">
+		    <li role="menuitem"><a href="index.html">Início</a></li>
+		    <li role="menuitem"><a href="fotos.html">Fotos em Links</a></li>
+		    <li role="menuitem"><a href="pedal.html">Pedal Legal</a></li>
+		    <li role="menuitem"><a href="msg.html">Mensagens</a></li>
+		    <li role="menuitem"><a href="email.html">Email Marketing</a></li>
+		    <li role="menuitem"><a href="eventos.html">Eventos</a></li>
+		    <li role="menuitem"><a href="informativo.html">Informativos</a></li>
+		    <li role="menuitem"><a href="video.html">Vídeos</a></li>
+		</nav>
+
+		<div class="fotos-links">
+			<div class="large-12 columns">
+			<fieldset>
+    			<legend class="fl">Cadastrar Informativo</legend>
+				<form id="info-form">
+	      			<label>
+	      				<textarea id="info-conteudo" placeholder="Digite o informativo aqui..." class="f-input-info" required></textarea>
+	      			</label>
+	      			<button type="submit" class="button tiny fl">Cadastrar</button>
+				</form>
+	      	</fieldset>
+    		</div>
+		</div><!-- fotos em links -->
+
+		<table class="list-fotos">
+		  <thead>
+		    <tr>
+			    <th width="20"></th>
+			    <th width="700">Informativo</th>
+			    <th width="200">Cadastrado Por</th>
+			    <th width="100">Data</th>
+		    </tr>
+		  </thead>
+		  <tbody id="info-table-body">
+		    <!-- Dinamicamente preenchido -->
+		  </tbody>
+		</table>
+		<button type="button" id="btn-delete-selected" class="button tiny fl" style="background-color: #f04124;">excluir</button>
+	</div>
+
+	<script src="../js/vendor/jquery.js"></script>
+    <script src="../js/foundation.min.js"></script>
+    <script src="../js/foundation/foundation.orbit.js"></script>
+	<script src="../js/topButtom.js"></script>
+	<script>
+		$(document).ready(function() {
+			// Auth check
+			$.get('../api/auth/status', function(status) {
+				if (!status.loggedIn || status.user.is_admin !== 1) {
+					alert('Acesso restrito para administradores.');
+					window.location.href = 'login.html';
+					return;
+				}
+				
+				$('.bv').text(`Olá ${status.user.apelido || status.user.nome}, Seja Bem vindo ao painel Administrativo`);
+				loadInformatives();
+			});
+
+			function loadInformatives() {
+				$.get('/api/informatives', function(data) {
+					let html = '';
+					data.forEach(function(item) {
+						html += `
+							<tr>
+								<td><input type="checkbox" class="select-info" value="${item.id}" style="margin-bottom:0;"></td>
+								<td style="text-align: left; max-width: 500px; word-wrap: break-word;">${item.conteudo}</td>
+								<td>${item.cadastrado_por}</td>
+								<td>${item.data_cadastro}</td>
+							</tr>
+						`;
+					});
+					if (data.length === 0) {
+						html = '<tr><td colspan="4" class="text-center">Nenhum informativo cadastrado.</td></tr>';
+					}
+					$('#info-table-body').html(html);
+				});
+			}
+
+			// Handle submit
+			$('#info-form').on('submit', function(e) {
+				e.preventDefault();
+				const payload = {
+					conteudo: $('#info-conteudo').val()
+				};
+
+				$.ajax({
+					url: '/api/informatives',
+					type: 'POST',
+					contentType: 'application/json',
+					data: JSON.stringify(payload),
+					success: function(response) {
+						alert(response.message);
+						$('#info-conteudo').val('');
+						loadInformatives();
+					},
+					error: function(xhr) {
+						const err = xhr.responseJSON ? xhr.responseJSON.error : 'Erro ao cadastrar.';
+						alert(err);
+					}
+				});
+			});
+
+			// Handle delete
+			$('#btn-delete-selected').on('click', function() {
+				const checked = $('.select-info:checked');
+				if (checked.length === 0) {
+					alert('Selecione ao menos um informativo para excluir.');
+					return;
+				}
+
+				if (!confirm('Deseja realmente excluir o(s) informativo(s) selecionado(s)?')) {
+					return;
+				}
+
+				let promises = [];
+				checked.each(function() {
+					const id = $(this).val();
+					promises.push(
+						$.ajax({
+							url: '/api/informatives/' + id,
+							type: 'DELETE'
+						})
+					);
+				});
+
+				Promise.all(promises)
+					.then(function() {
+						alert('Informativo(s) excluído(s) com sucesso!');
+						loadInformatives();
+					})
+					.catch(function() {
+						alert('Erro ao excluir alguns informativos.');
+						loadInformatives();
+					});
+			});
+		});
+	</script>
+</body>
+</html>

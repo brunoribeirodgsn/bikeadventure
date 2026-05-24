@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html  class="no-js" lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="author" content="Bruno Carvalho">
+	<meta name="author" content="Sérgio Bhorer">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Login Administrador | Clube Adventure Bike & Trekking - Volta Redonda/RJ</title>
+	<link rel="stylesheet" href="../css/foundation.css" />
+	<link rel="shortcut icon" href="../img/favicon.jpg" />
+	<link href='https://fonts.googleapis.com/css?family=Oswald:300' rel='stylesheet' type='text/css'>
+</head>
+<body>
+	<div class="voltar"><a href="../index.html"><button class="button tiny">&laquo; Voltar ao Site</button></a></div>
+	<div id="login">
+		<div id="logo"><img src="img/logo.jpg" alt=""></div>
+		<div id="acomodar">
+			<form id="admin-login-form">
+				<label for="nome">Nome ou Apelido:</label><input id="nome" type="text" name="nome" value="" required />
+				<label for="senha">Senha:</label><input id="senha" type="password" name="senha" value="" required />
+				<div id="login-error-msg" style="color: red; font-size: 12px; margin-bottom: 10px;"></div>
+				<input type="submit" class="button tiny sb" value="Entrar"/>
+			</form>
+		</div>
+	</div>	
+	<script src="../js/vendor/jquery.js"></script>
+	<script>
+		$(document).ready(function() {
+			$('#admin-login-form').on('submit', function(e) {
+				e.preventDefault();
+				const nome = $('#nome').val();
+				const senha = $('#senha').val();
+				
+				$.ajax({
+					url: '../api/admin/login',
+					type: 'POST',
+					contentType: 'application/json',
+					data: JSON.stringify({ nome, senha }),
+					success: function(res) {
+						window.location.href = 'index.html';
+					},
+					error: function(xhr) {
+						const err = xhr.responseJSON ? xhr.responseJSON.error : 'Erro ao realizar login.';
+						$('#login-error-msg').text(err);
+					}
+				});
+			});
+		});
+	</script>
+</body>
+</html>

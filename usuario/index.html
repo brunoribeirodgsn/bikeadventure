@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html  class="no-js" lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="author" content="Bruno Carvalho">
+	<meta name="author" content="Sérgio Bhorer">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Painel Usuário | Clube Adventure Bike & Trekking - Volta Redonda/RJ</title>
+	<link rel="stylesheet" href="../css/foundation.css" />
+	<link rel="shortcut icon" href="../img/favicon.jpg" />
+    <script src="../js/vendor/modernizr.js"></script>
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+</head>
+<body>
+	<div class="row">
+		<div class="login">
+			<a href="../index.html"><button type="" class="button tiny adm"><img src="../img/login.png" alt="" width="12" height="12" style="margin-top:-2px;">  Sair</button></a>
+			<a href=""><button type="" class="button tiny adm"><img src="../img/home.png" alt="" width="12" height="12" style="margin-top:-4px;">  Voltar ao Site</button></a>
+		</div><!-- login -->
+		<div class="logo"><a href="#"><img src="../img/logo.png" alt=""></a></div><!-- logo -->
+	</div>
+
+	<div class="header"><img src="../img/header.jpg" alt=""></div><!-- header -->
+
+	<div class="row">
+		<div class="ft-perfil"><img src="img/avatar.png" alt=""></div>
+		<div class="perfil-usu">&nbsp;&nbsp;&nbsp;&nbsp;Painel do Usuário</div>
+	</div>
+
+	<div class="row menu-adm" style="text-align:center;">
+		<nav class="breadcrumbs" role="menubar" aria-label="breadcrumbs">
+		    <li role="menuitem"><a href="index.html">Início</a></li>
+		    <li role="menuitem"><a href="senha.html">Mudar Senha</a></li>
+		    <li role="menuitem"><a href="foto-perfil.html">Mudar Foto do Perfil</a></li>
+		</nav>
+
+		<div class="fotos-links">
+			<div class="large-12 columns">
+			<fieldset>
+    			<legend class="fl">Informações do Usuário</legend>
+				<form id="profile-form">
+    				<label class="f-input">Apelido
+	      				<input type="text" id="prof-apelido" placeholder="Zé" />
+	      			</label>
+	      			<label class="f-input">Nome
+	      				<input type="text" id="prof-nome" placeholder="José Ferreira da Silva" required />
+	      			</label>
+	      			<label class="f-input">Email
+	      				<input type="email" id="prof-email" placeholder="contato@email.com.br" required />
+	      			</label>
+					<label class="f-input">	
+						<input id="checkbox-show-email" type="checkbox"><label for="checkbox-show-email">Permitir que os integrantes do Clube Adventure vejam meu email</label><br>
+						<input id="checkbox-recv-info" type="checkbox"><label for="checkbox-recv-info">Desejo receber informações do Clube</label><br>
+						<input id="checkbox-notify" type="checkbox"><label for="checkbox-notify">Desejo ser notificado por email quando alguém me responder na área de mensagem</label>
+					</label>
+					<button type="submit" class="button tiny fl">Atualizar</button>
+				</form>
+	      	</fieldset>
+    		</div>
+		</div><!-- fotos em links -->
+	</div>
+
+	<script src="../js/vendor/jquery.js"></script>
+    <script src="../js/foundation.min.js"></script>
+    <script src="../js/foundation/foundation.orbit.js"></script>
+	<script src="../js/topButtom.js"></script>
+	<script src="../js/app-dynamic.js"></script>
+	<script>
+		$(document).ready(function() {
+			// Check user authentication
+			$.get('../api/auth/status', function(status) {
+				if (!status.loggedIn) {
+					alert('Você precisa fazer login para acessar o painel do usuário.');
+					window.location.href = '../index.html';
+					return;
+				}
+
+				// Load profile data
+				$.get('../api/users/profile', function(user) {
+					$('#prof-apelido').val(user.apelido || '');
+					$('#prof-nome').val(user.nome || '');
+					$('#prof-email').val(user.email || '');
+					$('#checkbox-show-email').prop('checked', user.permitir_ver_email === 1);
+					$('#checkbox-recv-info').prop('checked', user.receber_informacoes === 1);
+					$('#checkbox-notify').prop('checked', user.notificar_respostas === 1);
+
+					if (user.foto) {
+						$('.ft-perfil img').attr('src', '..' + user.foto);
+					}
+				});
+			});
+
+			// Handle submit
+			$('#profile-form').on('submit', function(e) {
+				e.preventDefault();
+				const payload = {
+					nome: $('#prof-nome').val(),
+					apelido: $('#prof-apelido').val(),
+					email: $('#prof-email').val(),
+					permitir_ver_email: $('#checkbox-show-email').is(':checked') ? 1 : 0,
+					receber_informacoes: $('#checkbox-recv-info').is(':checked') ? 1 : 0,
+					notificar_respostas: $('#checkbox-notify').is(':checked') ? 1 : 0
+				};
+
+				$.ajax({
+					url: '../api/users/profile',
+					type: 'PUT',
+					contentType: 'application/json',
+					data: JSON.stringify(payload),
+					success: function(res) {
+						alert(res.message || 'Cadastro atualizado com sucesso!');
+						window.location.reload();
+					},
+					error: function(xhr) {
+						const err = xhr.responseJSON ? xhr.responseJSON.error : 'Erro ao atualizar dados.';
+						alert(err);
+					}
+				});
+			});
+		});
+	</script>
+</body>
+</html>

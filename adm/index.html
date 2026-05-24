@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html  class="no-js" lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="author" content="Bruno Carvalho">
+	<meta name="author" content="Sérgio Bhorer">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Painel Administrador | Clube Adventure Bike & Trekking - Volta Redonda/RJ</title>
+	<link rel="stylesheet" href="../css/foundation.css" />
+	<link rel="shortcut icon" href="../img/favicon.jpg" />
+    <script src="../js/vendor/modernizr.js"></script>
+    <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'>
+</head>
+<body>
+	<div class="row">
+		<div class="login">
+			<a href="#" id="btn-admin-logout"><button type="" class="button tiny adm"><img src="../img/login.png" alt="" width="12" height="12" style="margin-top:-2px;">  Sair</button></a>
+			<a href="../index.html"><button type="" class="button tiny adm"><img src="../img/home.png" alt="" width="12" height="12" style="margin-top:-4px;">  Voltar ao Site</button></a>
+		</div><!-- login -->
+		<div class="logo"><a href="#"><img src="../img/logo.png" alt=""></a></div><!-- logo -->
+	</div>
+
+	<div class="bv" id="admin-welcome">Olá Administrador, Seja Bem vindo ao painel Administrativo</div>
+	<div class="header"><img src="../img/header.jpg" alt=""></div><!-- header -->
+
+	<div class="row menu-adm" style="text-align:center;">
+		<nav class="breadcrumbs" role="menubar" aria-label="breadcrumbs">
+		    <li role="menuitem"><a href="index.html">Início</a></li>
+		    <li role="menuitem"><a href="fotos.html">Fotos em Links</a></li>
+		    <li role="menuitem"><a href="pedal.html">Pedal Legal</a></li>
+		    <li role="menuitem"><a href="msg.html">Mensagens</a></li>
+		    <li role="menuitem"><a href="email.html">Email Marketing</a></li>
+		    <li role="menuitem"><a href="eventos.html">Eventos</a></li>
+		    <li role="menuitem"><a href="informativo.html">Informativos</a></li>
+		    <li role="menuitem"><a href="video.html">Vídeos</a></li>
+		</nav>
+
+		<div class="analy" style="margin-top: 30px; text-align: left; background: #fff; padding: 20px; border: 1px solid #ccc; border-radius: 4px;">
+			<h4 style="color: #DD640B; border-bottom: 2px solid #DD640B; padding-bottom: 10px;">Resumo do Clube Adventure</h4>
+			<div class="row" style="margin-top: 20px;">
+				<div class="large-4 columns text-center" style="border-right: 1px solid #eee;">
+					<h2 id="stat-members" style="color: #DD640B; font-weight: bold; margin: 0;">0</h2>
+					<p style="color: #666; font-size: 13px;">Membros do Clube</p>
+				</div>
+				<div class="large-4 columns text-center" style="border-right: 1px solid #eee;">
+					<h2 id="stat-rides" style="color: #DD640B; font-weight: bold; margin: 0;">0</h2>
+					<p style="color: #666; font-size: 13px;">Passeios Agendados</p>
+				</div>
+				<div class="large-4 columns text-center">
+					<h2 id="stat-messages" style="color: #DD640B; font-weight: bold; margin: 0;">0</h2>
+					<p style="color: #666; font-size: 13px;">Mensagens no Mural</p>
+				</div>
+			</div>
+			<div class="row" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+				<div class="large-6 columns text-center" style="border-right: 1px solid #eee;">
+					<h2 id="stat-newsletter" style="color: #DD640B; font-weight: bold; margin: 0;">0</h2>
+					<p style="color: #666; font-size: 13px;">Inscritos na Newsletter</p>
+				</div>
+				<div class="large-6 columns text-center">
+					<h2 id="stat-contacts" style="color: #DD640B; font-weight: bold; margin: 0;">0</h2>
+					<p style="color: #666; font-size: 13px;">Mensagens de Contato</p>
+				</div>
+			</div>
+		</div><!-- google analytics -->
+	</div>
+
+	<script src="../js/vendor/jquery.js"></script>
+    <script src="../js/foundation.min.js"></script>
+    <script src="../js/foundation/foundation.orbit.js"></script>
+	<script src="../js/topButtom.js"></script>
+	<script>
+		$(document).ready(function() {
+			// Check admin auth
+			$.get('../api/auth/status', function(status) {
+				if (!status.loggedIn || status.user.is_admin !== 1) {
+					alert('Acesso restrito para administradores.');
+					window.location.href = 'login.html';
+					return;
+				}
+
+				$('#admin-welcome').text(`Olá ${status.user.apelido || status.user.nome}, Seja Bem vindo ao painel Administrativo`);
+
+				// Load stats
+				$.get('../api/admin/stats', function(stats) {
+					$('#stat-members').text(stats.membros);
+					$('#stat-rides').text(stats.passeios);
+					$('#stat-messages').text(stats.mensagens);
+					$('#stat-newsletter').text(stats.newsletter);
+					$('#stat-contacts').text(stats.contatos);
+				});
+			});
+
+			// Admin Logout
+			$('#btn-admin-logout').on('click', function(e) {
+				e.preventDefault();
+				$.get('../api/auth/logout', function() {
+					window.location.href = '../index.html';
+				});
+			});
+		});
+	</script>
+</body>
+</html>

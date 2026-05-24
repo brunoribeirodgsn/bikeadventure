@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html class="no-js" lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="author" content="Bruno Carvalho">
+	<meta name="author" content="Sérgio Bhorer">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Newsletter (Email Marketing) | Painel Administrador</title>
+	<link rel="stylesheet" href="../css/foundation.css" />
+	<link rel="shortcut icon" href="../img/favicon.jpg" />
+    <script src="../js/vendor/modernizr.js"></script>
+    <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet' type='text/css'>
+</head>
+<body>
+	<div class="row">
+		<div class="login">
+			<a href="#" id="btn-admin-logout"><button type="" class="button tiny adm"><img src="../img/login.png" alt="" width="12" height="12" style="margin-top:-2px;">  Sair</button></a>
+			<a href="../index.html"><button type="" class="button tiny adm"><img src="../img/home.png" alt="" width="12" height="12" style="margin-top:-4px;">  Voltar ao Site</button></a>
+		</div><!-- login -->
+		<div class="logo"><a href="#"><img src="../img/logo.png" alt=""></a></div><!-- logo -->
+	</div>
+
+	<div class="bv">Olá Admin, Seja Bem vindo ao painel Administrativo</div>
+	<div class="header"><img src="../img/header.jpg" alt=""></div><!-- header -->
+
+	<div class="row menu-adm" style="text-align:center;">
+		<nav class="breadcrumbs" role="menubar" aria-label="breadcrumbs">
+		    <li role="menuitem"><a href="index.html">Início</a></li>
+		    <li role="menuitem"><a href="fotos.html">Fotos em Links</a></li>
+		    <li role="menuitem"><a href="pedal.html">Pedal Legal</a></li>
+		    <li role="menuitem"><a href="msg.html">Mensagens</a></li>
+		    <li role="menuitem"><a href="email.html">Email Marketing</a></li>
+		    <li role="menuitem"><a href="eventos.html">Eventos</a></li>
+		    <li role="menuitem"><a href="informativo.html">Informativos</a></li>
+		    <li role="menuitem"><a href="video.html">Vídeos</a></li>
+		</nav>
+
+		<div class="fotos-links" style="margin-bottom: 20px;">
+			<div class="large-12 columns">
+				<fieldset style="text-align: left;">
+					<legend class="fl">Gerenciar Newsletter (Email Marketing)</legend>
+					<div class="row">
+						<div class="large-9 columns">
+							<input type="text" id="newsletter-search-input" placeholder="Buscar por Nome ou E-mail..." />
+						</div>
+						<div class="large-3 columns">
+							<button type="button" id="btn-search-newsletter" class="button tiny fl" style="width: 100%;">Pesquisar</button>
+						</div>
+					</div>
+				</fieldset>
+			</div>
+		</div>
+
+		<table class="list-fotos">
+		  <thead>
+		    <tr>
+			    <th width="20"></th>
+			    <th width="400">Nome ou Apelido</th>
+			    <th width="450">E-mail Cadastrado</th>
+			    <th width="150">Data de Cadastro</th>
+		    </tr>
+		  </thead>
+		  <tbody id="newsletter-table-body">
+		    <!-- Dinamicamente preenchido -->
+		  </tbody>
+		</table>
+		<button type="button" id="btn-delete-selected" class="button tiny fl" style="background-color: #f04124;">excluir</button>
+	</div>
+
+	<script src="../js/vendor/jquery.js"></script>
+    <script src="../js/foundation.min.js"></script>
+    <script src="../js/foundation/foundation.orbit.js"></script>
+	<script src="../js/topButtom.js"></script>
+	<script>
+		$(document).ready(function() {
+			let searchKeyword = '';
+
+			// Auth check
+			$.get('../api/auth/status', function(status) {
+				if (!status.loggedIn || status.user.is_admin !== 1) {
+					alert('Acesso restrito para administradores.');
+					window.location.href = 'login.html';
+					return;
+				}
+				
+				$('.bv').text(`Olá ${status.user.apelido || status.user.nome}, Seja Bem vindo ao painel Administrativo`);
+				loadSubscribers();
+			});
+
+			function loadSubscribers() {
+				$.get('/api/admin/newsletter?search=' + encodeURIComponent(searchKeyword), function(data) {
+					let html = '';
+					data.forEach(function(item) {
+						html += `
+							<tr>
+								<td><input type="checkbox" class="select-subscriber" value="${item.id}" style="margin-bottom:0;"></td>
+								<td style="text-align: left; font-weight: bold;">${item.nome || 'Não informado'}</td>
+								<td style="text-align: left;">${item.email}</td>
+								<td>${item.data_cadastro}</td>
+							</tr>
+						`;
+					});
+					if (data.length === 0) {
+						html = '<tr><td colspan="4" class="text-center">Nenhum assinante de newsletter cadastrado.</td></tr>';
+					}
+					$('#newsletter-table-body').html(html);
+				});
+			}
+
+			// Handle search
+			$('#btn-search-newsletter').on('click', function() {
+				searchKeyword = $('#newsletter-search-input').val();
+				loadSubscribers();
+			});
+			$('#newsletter-search-input').on('keypress', function(e) {
+				if (e.which === 13) {
+					searchKeyword = $('#newsletter-search-input').val();
+					loadSubscribers();
+				}
+			});
+
+			// Handle delete
+			$('#btn-delete-selected').on('click', function() {
+				const checked = $('.select-subscriber:checked');
+				if (checked.length === 0) {
+					alert('Selecione ao menos um assinante para excluir.');
+					return;
+				}
+
+				if (!confirm('Deseja realmente remover o(s) assinante(s) selecionado(s)?')) {
+					return;
+				}
+
+				let promises = [];
+				checked.each(function() {
+					const id = $(this).val();
+					promises.push(
+						$.ajax({
+							url: '/api/admin/newsletter/' + id,
+							type: 'DELETE'
+						})
+					);
+				});
+
+				Promise.all(promises)
+					.then(function() {
+						alert('Assinante(s) de newsletter removido(s) com sucesso!');
+						loadSubscribers();
+					})
+					.catch(function() {
+						alert('Erro ao remover alguns assinantes.');
+						loadSubscribers();
+					});
+			});
+
+			// Admin Logout
+			$('#btn-admin-logout').on('click', function(e) {
+				e.preventDefault();
+				$.get('../api/auth/logout', function() {
+					window.location.href = '../index.html';
+				});
+			});
+		});
+	</script>
+</body>
+</html>

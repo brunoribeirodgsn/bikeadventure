@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html  class="no-js" lang="pt-br">
+<head>
+	<meta charset="UTF-8">
+	<meta name="author" content="Bruno Carvalho">
+	<meta name="author" content="Sérgio Bhorer">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Home | Clube Adventure Bike & Trekking - Volta Redonda/RJ</title>
+	<link rel="stylesheet" href="css/foundation.css" />
+	<link rel="shortcut icon" href="img/favicon.jpg" />
+    <script src="js/vendor/modernizr.js"></script>
+</head>
+<body>
+<div id="preloader" style="display:block;">
+    <div id="status">&nbsp;</div>
+</div>
+	<div class="row">
+		<div class="login">
+			<a href="#" data-reveal-id="myModal"><button class="button tiny"><img src="img/login.png" alt="" style="margin-top:-3px;"> Login</button></a>
+			<div id="myModal" class="reveal-modal" data-reveal aria-labelledby="modalTitle" aria-hidden="true" role="dialog">
+				<h5 id="modalTitle">Faça Login</h5>
+				<div class="large-6 columns cadastro" style="border-right:1px solid #ccc">
+					<label>Nome ou Apelido <small>requerido</small>
+			    		<input type="text" placeholder="Nome ou Apelido" />
+			    	</label>
+			    	<label>Senha <small>requerido</small>
+			    		<input type="password" placeholder="Senha" />
+			    	</label>
+			    	<button type="submit">Logar</button>
+			    	<a href="perdeu-senha.html">Esqueceu a Senha?</a>
+				</div>
+				<div class="large-6 columns cadastro" align="center">
+				<img src="img/login-facebook.png" alt="">
+				<img src="img/login-g+.png" alt=""><br><br>
+				<p>ou</p>
+				</div>
+				<div class="cadastre"><a href="cadastro.html">Cadastre-se</a></div>
+			  	<a class="close-reveal-modal" aria-label="Close">&#215;</a>
+			</div>
+			<a href="adm/login.html"><button type="" class="button tiny adm"><img src="img/lock.png" alt="" width="12" height="12" style="margin-top:-4px;">  Área Restrita</button></a>
+		</div><!-- login -->
+
+		<div class="logo"><a href="#"><img src="img/logo.png" alt=""></a></div><!-- logo -->
+
+		<dl class="sub-nav menu">
+		  <dd class="active"><a href="index.html">Home</a></dd>
+		  <dd><a href="quem.html">Quem Somos</a></dd>
+		  <dd><a href="integrantes.html">Integrantes</a></dd>
+		  <dd><a href="fotos.html">Fotos</a></dd>
+		  <dd><a href="videos.html">Vídeos</a></dd>
+		  <dd><a href="eventos.html">Eventos</a></dd>
+		  <dd><a href="artigos.html">Artigos</a></dd>
+		  <dd class="hide-for-small-only"><a href="contato.html">Contato</a></dd>
+		</dl><!-- menu -->
+
+	</div>
+
+	<div class="header"><img src="img/header.jpg" alt=""></div><!-- header -->
+
+	<div class="row">
+			<ul class="example-orbit orbit-slides-containe" data-orbit>
+			  <li>
+			    <img src="img/slider/01.jpg" alt="slide 1" />
+			    <div class="orbit-caption">
+			      Caption One.
+			    </div>
+			  </li>
+			  <li class="active">
+			    <img src="img/slider/01.jpg" alt="slide 2" />
+			    <div class="orbit-caption">
+			      Caption Two.
+			    </div>
+			  </li>
+			  <li>
+			    <img src="img/slider/01.jpg" alt="slide 3" />
+			    <div class="orbit-caption">
+			      Caption Three.
+			    </div>
+			  </li>
+			</ul>
+	</div><!-- slider fim -->
+
+
+	<div class="row">
+		<div class="large-6 columns informe">
+			<div>
+				<h1>Informativo</h1>
+				<img src="img/titulo.png" alt="">
+			</div>
+			<div id="informations-container">
+				<!-- Dinamicamente preenchido -->
+			</div>
+			<ul class="pagination" id="informations-pagination" style="display: none;">
+				<!-- Paginação dinâmica -->
+			</ul>
+
+			</div><!-- fim informe -->
+
+
+<div id="pedal-legal" class="large-6 columns">
+		<div class="informe">
+		<div>
+			<h1>Pedal Legal</h1>
+			<img src="img/titulo.png" alt="">
+		</div>
+			<div id="pedal-legal-container">
+				<!-- Dinamicamente preenchido -->
+			</div>
+	</div>
+</div><!-- fim pedal legal -->
+
+	<div class="row">
+		<div class="large-6 columns informe">
+            <div>
+                <h1>mural de mensagem</h1>
+                <img src="img/titulo.png" alt="">
+            </div>
+			<div class="panel-mural" id="mural-container">
+				<!-- Dinamicamente preenchido -->
+			</div>
+			<div class="large-12 columns">
+		      <label>
+		        <textarea id="mural-message-input" placeholder="Escreva sua mensagem aqui..."></textarea>
+		      </label>
+		    </div>
+		      <button type="submit" id="btn-mural-send">Enviar</button>
+		      <button type="reset" id="btn-mural-clear">Limpar</button>
+			<ul class="pagination" id="mural-pagination" style="display: none; margin-top: 15px;"></ul>
+		</div><!-- mural de mensagem -->
+        <div class="large-6 columns">
+            <div id="links" class="large-6 columns">
+                <div class="informe" id="links-container">
+                    <div>
+                        <h1>links</h1>
+                        <img src="img/titulo2.png" alt="">
+                    </div>
+                    <!-- Dinamicamente preenchido -->
+                </div>
+            </div><!-- links -->
+				                        <img src="img/link.png" alt="" align="left" style="margin-top:4px; padding-right:5px;"><a href=""><div style="font-size:12px; margin-top:6px;">Revista da Bicicleta</div></a>
+				                    </div>
+				                    <div>
+				                        <img src="img/link.png" alt="" align="left" style="margin-top:4px; padding-right:5px;"><a href=""><div style="font-size:12px; margin-top:6px;">[Estudo] Bike Fit : Encontrando ...</div></a>
+				                    </div>
+							</div>
+						</div><!-- popup links-->
+                </div>
+            </div><!-- links -->
+            <div id="aniversariantes" class="large-6 columns">
+                <div class="informe">
+                    <div>
+                        <h1>aniversariantes</h1>
+                        <img src="img/titulo2.png" alt="">
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:6px;">
+                            <b>00</b> - Paulo César (Cesinha)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+                            <b>00</b> - Nome (Apelido)
+                    </div>
+                    <a href="#abrirModal" class="button tb" style="margin-top:20px;">Ver Mais</a>
+						<div id="abrirModal" class="modalDialog">
+							<div>
+								<a class="close" title="Fechar" href="#close">X</a>
+								<div class="informe">
+				                    <div>
+				                        <h1>aniversariantes</h1>
+				                        <img src="img/titulo.png" alt="">
+				                    </div>
+				                </div>
+									<div style="font-size:12px; color:#F58534; margin-top:6px;">
+                            				<b>00</b> - Paulo César (Cesinha)
+				                    </div>
+				                    <div style="font-size:12px; color:#F58534; margin-top:1px;">
+				                            <b>00</b> - Nome (Apelido)
+				                    </div>
+							</div>
+						</div><!-- popup aniversariantes-->
+                </div>
+            </div><!-- aniversariantes -->
+        </div>
+    </div>
+    <div id="eventos" class="row" style="margin-top:30px;">
+        <div class="informe">
+            <div>
+                <h1>principais eventos</h1>
+                <img src="img/titulo3.png" alt="">
+            </div>
+	            <ul class="clearing-thumbs" data-clearing id="clearing-thumbs-container">
+					<!-- Dinamicamente preenchido -->
+				</ul>
+				<a href="eventos.html" class="button tb" style="margin-top:20px;">Ver mais</a>
+        </div>
+    </div><!-- eventos -->
+
+    <div id="footer">
+    	<div class="row">
+    		<div class="small-2 large-4 columns tempo" style="border-right:1px solid #DD640B;"><img src="img/border.png" alt="" style="margin-top:-3px;">&nbsp;&nbsp;clima tempo<br>
+    		<!-- Widget Previs&atilde;o de Tempo CPTEC/INPE --><iframe allowtransparency="true" marginwidth="0" marginheight="0" hspace="0" vspace="0" frameborder="0" scrolling="no" src="http://www.cptec.inpe.br/widget/widget.php?p=5703&w=h&c=748ccc&f=ffffff" height="200px" width="215px" style="margin-top:20px;"></iframe><noscript>Previs&atilde;o de <a href="http://www.cptec.inpe.br/cidades/tempo/5703">Volta Redonda/RJ</a> oferecido por <a href="http://www.cptec.inpe.br">CPTEC/INPE</a></noscript><!-- Widget Previs&atilde;o de Tempo CPTEC/INPE -->
+			</div>
+    		<div class=" small-2 large-4 columns conheca" style="border-right:1px solid #DD640B;"><img src="img/border.png" alt="" style="margin-top:-3px;">&nbsp;&nbsp;conheça também
+	    		<p>
+	            	<a href="http://www.clubedecicloturismo.com.br/" target="_blank"><div  style="font-size:10px; margin-top:-8px;">Clube de Cicloturismo do Brasil</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://www.brasileiraodetrekking.com.br/2015/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Brasileirão Trekking</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://www.revistabicicleta.com.br/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Revista da Bicicleta</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://www.nee.ueg.br/seer/index.php/movimenta/article/viewFile/218/204" target="_blank"><div style="font-size:10px; margin-top:-18px;">[Estudo] Bike Fit : Encontrando a postura correta</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://www.trilhacarioca.com.br/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Trilha Carioca</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://www.trekkeirosonline.com/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Trekkeiros On Line RJ</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://ondepedalar.com/pt/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Onde Pedalar</div></a>
+	            </p>
+	            <p>
+	            	<a href="https://pedalante.wordpress.com/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Blog sobre ciclismo.</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://s77.photobucket.com/albums/j75/nandocyclist/Bikes%20Estranhas/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Bikes estranhas</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://bikesulflu.blogspot.com.br/" target="_blank"><div style="font-size:10px; margin-top:-18px;">Bike e Aventura</div></a>
+	            </p>
+	            <p>
+	            	<a href="http://amigosdabikevr.blogspot.com.br/" target="_blank"><div style="font-size:10px; margin-top:-18px;margin-bottom:33px;">Blog dos Amigos da Bike de Volta redonda</div></a>
+	            </p>
+	        </div>
+    		<div class=" small-2 large-4 columns tempo"><img src="img/border.png" alt="" style="margin-top:-3px;">&nbsp;&nbsp;siga-nos
+	    		<p class="face">
+	    			<a href="https://www.facebook.com/ClubeBikeAdventure?fref=ts" target="_blank"><img src="img/social/face.png" alt=""> facebook</a>
+	    		</p>
+	    		<p class="yt" style="margin-top:-15px;">
+	    			<a href="" target="_blank"><img src="img/social/yt.png" alt=""> youtube</a>
+	    		</p>
+				<div class="newslestter"><img src="img/border.png" alt="" style="margin-top:-3px;">&nbsp;&nbsp;NEWSLESTTER
+					<form>
+					<label class="news" >
+					    <input type="text" placeholder="Nome ou Apelido" />
+					    <input type="email" placeholder="E-mail" />
+					</label>
+					</form>
+					<button type="submit" class="btn-news">Ok</button>
+				</div>
+			</div>       
+    	</div>
+    	<p class="copy">© Copyright Clube Bike Adventure 2003-2015 - Todos direitos reservados.</p>
+    	<p class="produzido">Produzido por: <a href="mailto:bruno.oc@live.com">Bruno Carvalho</a> e <a href="">Sérgio Bohrer</a></p>
+    </div>
+
+	<a class="bttop" id="bttop" href="javascript:void(0)" title="Top"><img src="img/topo.png" alt="Top"/></a>
+
+	<script src="js/vendor/jquery.js"></script>
+    <script src="js/foundation.min.js"></script>
+    <script src="js/foundation/foundation.orbit.js"></script>
+	<script src="js/topButtom.js"></script>
+	<script src="js/app-dynamic.js"></script>
+	<script>
+		$(document).ready(function() {
+			// A. LOAD INFORMATIVOS
+			let informativesList = [];
+			function loadInformatives() {
+				$.get('/api/informatives', function(data) {
+					informativesList = data;
+					renderInformatives(1);
+				});
+			}
+			function renderInformatives(page) {
+				const limit = 3;
+				const offset = (page - 1) * limit;
+				const paginated = informativesList.slice(offset, offset + limit);
+				
+				let html = '';
+				paginated.forEach(function(info) {
+					html += `
+						<div style="border-bottom:1px solid #333; padding: 10px 0;">
+							<p>${info.conteudo}</p>
+							<small style="color: #F58534;">Cadastrado em: ${info.data_cadastro} por ${info.cadastrado_por}</small>
+						</div>
+					`;
+				});
+				
+				$('#informations-container').html(html);
+				
+				// Render Pagination
+				const totalPages = Math.ceil(informativesList.length / limit);
+				if (totalPages > 1) {
+					let pagHtml = '';
+					for (let i = 1; i <= totalPages; i++) {
+						pagHtml += `<li class="${i === page ? 'current' : ''}"><a href="#" class="info-page" data-page="${i}">${i}</a></li>`;
+					}
+					$('#informations-pagination').html(pagHtml).show();
+					
+					$('.info-page').off('click').on('click', function(e) {
+						e.preventDefault();
+						renderInformatives(parseInt($(this).data('page')));
+					});
+				} else {
+					$('#informations-pagination').hide();
+				}
+			}
+			loadInformatives();
+
+			// B. LOAD PEDAL LEGAL
+			function loadRides() {
+				$.get('/api/rides', function(data) {
+					let html = '';
+					data.forEach(function(ride) {
+						const count = ride.participantes ? ride.participantes.length : 0;
+						let partsListStr = 'Ninguém';
+						if (count > 0) {
+							partsListStr = ride.participantes.map(p => p.apelido || p.nome).join(', ');
+						}
+
+						html += `
+							<div class="panel-pedal" style="border-bottom: 2px solid #DD640B; margin-bottom: 20px; padding-bottom: 15px;">
+								<div>
+									<b>${ride.organizador_nome} convida para passeio:</b> <span style="color: #DD640B; font-size: 16px;">${ride.titulo}</span><br>
+									<b>Nível de dificuldade:</b> ${ride.dificuldade}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>Nível de esforço:</b> ${ride.esforco}<br>
+									<b>Trajeto:</b> ${ride.trajeto}<br>
+									<b>Saída:</b> ${ride.saida}<br>
+									<b>Data:</b> ${ride.data_hora} hs<br>
+									<b>Telefone:</b> ${ride.telefone || 'Não informado'}<br>
+									<b>Confirmados (${count}):</b> <span style="font-style: italic; color: #666;">${partsListStr}</span><br><br>
+								
+									<a href="#" class="button tb btn-join-ride" data-id="${ride.id}">Também vou</a>
+								</div>
+							</div>
+						`;
+					});
+					
+					if (data.length === 0) {
+						html = '<p>Nenhum passeio do Pedal Legal agendado no momento.</p>';
+					}
+					
+					$('#pedal-legal-container').html(html);
+
+					// Join Ride Button Handler
+					$('.btn-join-ride').off('click').on('click', function(e) {
+						e.preventDefault();
+						const rideId = $(this).data('id');
+						$.ajax({
+							url: '/api/rides/' + rideId + '/join',
+							type: 'POST',
+							success: function(res) {
+								alert(res.message);
+								loadRides();
+							},
+							error: function(xhr) {
+								if (xhr.status === 401) {
+									alert('Você precisa estar logado para confirmar sua presença no passeio!');
+									// Open login modal
+									$('#myModal').foundation('reveal', 'open');
+								} else {
+									alert('Erro ao confirmar participação.');
+								}
+							}
+						});
+					});
+				});
+			}
+			loadRides();
+
+			// C. LOAD MURAL MESSAGES
+			let muralPage = 1;
+			function loadMural(page) {
+				muralPage = page;
+				$.get('/api/messages?page=' + page + '&limit=5', function(res) {
+					let html = '';
+					res.messages.forEach(function(msg) {
+						const avatar = msg.user_foto ? msg.user_foto : 'img/avatar.png';
+						html += `
+							<div style="padding-top:10px; border-bottom:1px solid #333; padding-bottom:10px;">
+								<img src="${avatar}" alt="" align="left" style="margin-right:10px; margin-bottom:5px; width:45px; height:45px; border-radius:50%; object-fit:cover;">
+								<b>${msg.data_hora} - ${msg.apelido || msg.nome} diz:</b>
+								<p style="margin-top: 5px; margin-left: 55px;">${msg.mensagem}</p>
+							</div>
+						`;
+					});
+					
+					if (res.messages.length === 0) {
+						html = '<p>Nenhuma mensagem no mural ainda. Seja o primeiro a postar!</p>';
+					}
+					
+					$('#mural-container').html(html);
+
+					// Render Pagination
+					if (res.totalPages > 1) {
+						let pagHtml = '';
+						for (let i = 1; i <= res.totalPages; i++) {
+							pagHtml += `<li class="${i === page ? 'current' : ''}"><a href="#" class="mural-page" data-page="${i}">${i}</a></li>`;
+						}
+						$('#mural-pagination').html(pagHtml).show();
+						
+						$('.mural-page').off('click').on('click', function(e) {
+							e.preventDefault();
+							loadMural(parseInt($(this).data('page')));
+						});
+					} else {
+						$('#mural-pagination').hide();
+					}
+				});
+			}
+			loadMural(1);
+
+			// Post Message
+			$('#btn-mural-send').on('click', function(e) {
+				e.preventDefault();
+				const msg = $('#mural-message-input').val();
+				if (!msg) {
+					alert('Digite sua mensagem.');
+					return;
+				}
+
+				$.ajax({
+					url: '/api/messages',
+					type: 'POST',
+					contentType: 'application/json',
+					data: JSON.stringify({ mensagem: msg }),
+					success: function() {
+						$('#mural-message-input').val('');
+						loadMural(1);
+					},
+					error: function(xhr) {
+						if (xhr.status === 401) {
+							alert('Você precisa estar logado para postar no mural!');
+							$('#myModal').foundation('reveal', 'open');
+						} else {
+							alert('Erro ao enviar mensagem.');
+						}
+					}
+				});
+			});
+			$('#btn-mural-clear').on('click', function() {
+				$('#mural-message-input').val('');
+			});
+
+			// D. LOAD LINKS PANEL
+			function loadLinks() {
+				$.get('/api/photos', function(photos) {
+					let html = `
+						<div>
+							<h1>links</h1>
+							<img src="img/titulo2.png" alt="">
+						</div>
+					`;
+					
+					let modalHtml = '';
+
+					photos.slice(0, 10).forEach(function(item) {
+						html += `
+							<div style="margin-bottom: 8px;">
+								<img src="img/link.png" alt="" align="left" style="margin-top:4px; padding-right:5px;">
+								<a href="${item.link}" target="_blank"><div style="font-size:12px; margin-top:6px;">${item.titulo}</div></a>
+							</div>
+						`;
+					});
+
+					photos.forEach(function(item) {
+						modalHtml += `
+							<div style="margin-bottom: 12px; border-bottom: 1px dashed #ccc; padding-bottom: 6px;">
+								<img src="img/link.png" alt="" align="left" style="margin-top:4px; padding-right:5px;">
+								<a href="${item.link}" target="_blank"><div style="font-size:14px; font-weight: bold;">${item.titulo}</div></a>
+								<small style="color: #666; margin-left: 20px;">Cadastrado em: ${item.data_cadastro}</small>
+							</div>
+						`;
+					});
+
+					if (photos.length > 10) {
+						html += `
+							<a href="#abrirModalLinks" class="button tb" style="margin-top:20px;">Ver Mais</a>
+							<div id="abrirModalLinks" class="modalDialog">
+								<div>
+									<a class="close" title="Fechar" href="#close">X</a>
+									<div class="informe">
+										<div>
+											<h1>Todos os Links</h1>
+											<img src="img/titulo.png" alt="">
+										</div>
+									</div>
+									<div style="max-height: 250px; overflow-y: auto; text-align: left; padding: 10px;">
+										${modalHtml}
+									</div>
+								</div>
+							</div>
+						`;
+					}
+
+					$('#links-container').html(html);
+				});
+			}
+			loadLinks();
+
+			// E. LOAD PRINCIPAIS EVENTOS (CAROUSEL / THUMBS)
+			function loadEvents() {
+				$.get('/api/events', function(events) {
+					let html = '';
+					events.forEach(function(evt) {
+						html += `<li><a href="${evt.imagem}"><img src="${evt.imagem}" style="width: 100px; height: 100px; object-fit: cover; border: 1px solid #DD640B; margin-right: 10px;" alt="${evt.titulo}"></a></li>`;
+					});
+					if (events.length === 0) {
+						html = '<li>Nenhum evento principal agendado.</li>';
+					}
+					$('#clearing-thumbs-container').html(html);
+
+					// Reinitialize foundation to load clearing lightboxes
+					$(document).foundation();
+				});
+			}
+			loadEvents();
+		});
+	</script>
+    <script>
+      $(document).foundation();
+    </script>
+    <script>
+    $(window).load(function() { // makes sure the whole site is loaded
+		$('#status').fadeOut(500); // will first fade out the loading animation
+		$('#preloader').delay(350).fadeOut('slow'); // will fade out the white DIV that covers the website.
+		$('body').delay(350).css({'overflow':'visible'});
+	})</script>
+</body>
+</html>
